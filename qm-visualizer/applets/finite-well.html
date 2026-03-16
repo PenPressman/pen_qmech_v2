@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finite Well &amp; Tunneling — QM Visualizer</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header"><div class="header-inner">
+    <a href="../index.html" class="logo">QM<span>Viz</span></a>
+    <nav><a href="../index.html#applets">All Applets</a><a href="hydrogen.html">Next →</a></nav>
+  </div></header>
+  <div class="applet-page">
+    <div class="applet-header">
+      <a href="../index.html#applets" class="back-link">← All Applets</a>
+      <div class="chapter-tag">Griffiths Ch. 2.6–2.7</div>
+      <h1>Finite Well &amp; Tunneling</h1>
+      <p class="desc">Bound state energies found by graphical solution of transcendental equations. Tunneling transmission T(E) computed exactly. Scattering with R + T = 1.</p>
+    </div>
+    <div class="applet-main">
+      <div class="widget-wrap"><div class="widget-inner">
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="setTab('bound',this)">Bound states</button>
+          <button class="tab-btn" onclick="setTab('tunnel',this)">Tunneling T(E)</button>
+          <button class="tab-btn" onclick="setTab('scatter',this)">Scattering (E &gt; V₀)</button>
+        </div>
+        <canvas id="fc" height="340"></canvas>
+        <div style="margin-top:1rem">
+          <div class="ctrl-row"><label>Well depth V₀</label><input type="range" id="fv0" min="5" max="100" step="1" value="40" oninput="draw()"><span class="val" id="fv0v">40</span></div>
+          <div class="ctrl-row"><label>Well width a</label><input type="range" id="fa" min="0.5" max="4" step="0.1" value="2" oninput="draw()"><span class="val" id="fav">2.0</span></div>
+          <div class="ctrl-row" id="ectrl" style="display:none"><label>Particle energy E</label><input type="range" id="fe" min="1" max="100" step="1" value="20" oninput="draw()"><span class="val" id="fev">20</span></div>
+        </div>
+        <div class="stat-row" id="fstats"></div>
+        <div class="eq-box" id="feq"></div>
+      </div></div>
+      <div class="explainer">
+        <h3>What you're seeing</h3>
+        <p><strong>Bound states:</strong> Energies are found where tan z or −cot z matches √(z₀²−z²). The number of bound states is ⌈z₀/π + ½⌉ — always at least one.</p>
+        <p><strong>Tunneling:</strong> Below the barrier, transmission decays exponentially as T ≈ e^(−2κa). Above, there are resonances (T=1) when the barrier width equals a half-integer number of wavelengths inside.</p>
+        <p><strong>Scattering:</strong> Probability is exactly conserved: R + T = 1. The evanescent wave inside the classically forbidden region is real — it's what enables tunneling.</p>
+      </div>
+    </div>
+  </div>
+  <script src="../js/applets/finite-well.js"></script>
+</body>
+</html>

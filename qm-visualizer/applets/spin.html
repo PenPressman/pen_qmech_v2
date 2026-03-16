@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spin-½ &amp; Bloch Sphere — QM Visualizer</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header"><div class="header-inner">
+    <a href="../index.html" class="logo">QM<span>Viz</span></a>
+    <nav><a href="../index.html#applets">All Applets</a></nav>
+  </div></header>
+  <div class="applet-page">
+    <div class="applet-header">
+      <a href="../index.html#applets" class="back-link">← All Applets</a>
+      <div class="chapter-tag">Griffiths Ch. 4.4</div>
+      <h1>Spin-½ &amp; Bloch Sphere</h1>
+      <p class="desc">Spinors on the Bloch sphere. Pauli matrix expectation values updating live. Animated Larmor precession of spin in a magnetic field.</p>
+    </div>
+    <div class="applet-main">
+      <div class="widget-wrap"><div class="widget-inner">
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="setSTab('bloch',this)">Bloch sphere</button>
+          <button class="tab-btn" onclick="setSTab('pauli',this)">Pauli matrices</button>
+          <button class="tab-btn" onclick="setSTab('precess',this)">Larmor precession</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start">
+          <div>
+            <canvas id="sc" height="310" style="width:100%;height:310px"></canvas>
+          </div>
+          <div>
+            <div style="margin-bottom:1rem">
+              <div class="ctrl-row"><label>θ (polar)</label><input type="range" id="sth" min="0" max="314" step="1" value="79" oninput="drawS()"><span class="val" id="sthv">0.25π</span></div>
+              <div class="ctrl-row"><label>φ (azimuth)</label><input type="range" id="sph" min="0" max="628" step="1" value="157" oninput="drawS()"><span class="val" id="sphv">0.25π</span></div>
+              <div class="ctrl-row" id="bctrl" style="display:none"><label>B field</label><input type="range" id="sbf" min="0" max="100" step="1" value="30" oninput="drawS()"><span class="val" id="sbfv">0.30</span></div>
+            </div>
+            <div class="stat-row" id="sstats"></div>
+            <div class="eq-box" id="seq"></div>
+          </div>
+        </div>
+      </div></div>
+      <div class="explainer">
+        <h3>What you're seeing</h3>
+        <p>Every pure spin-½ state |χ⟩ = α|↑⟩ + β|↓⟩ maps to a unique point on the Bloch sphere: θ = 2arccos|α|, with the north pole = |↑⟩ and south pole = |↓⟩.</p>
+        <p><strong>Pauli matrices tab:</strong> The expectation values ⟨Sₓ⟩, ⟨Sᵧ⟩, ⟨S_z⟩ are just the Cartesian components of the Bloch vector, scaled by ℏ/2.</p>
+        <p><strong>Larmor precession:</strong> In a field B along z, the spin precesses on a cone at the Larmor frequency ω_L = γB. ⟨S_z⟩ is conserved — only the azimuthal angle winds.</p>
+      </div>
+    </div>
+  </div>
+  <script src="../js/applets/spin.js"></script>
+</body>
+</html>
